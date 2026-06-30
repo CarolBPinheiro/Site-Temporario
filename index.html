@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sistema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="fog-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="shadow-layer" id="shadow-layer">
+    <div class="shadow-figure shadow-1"></div>
+    <div class="shadow-figure shadow-2"></div>
+    <div class="shadow-figure shadow-3"></div>
+    <div class="shadow-figure shadow-4"></div>
+    <div class="shadow-figure shadow-5"></div>
+  </div>
+
+  <div class="glitch-overlay" id="glitch-overlay"></div>
+
+  <button class="audio-toggle" id="audio-toggle" aria-label="Trilha sonora" title="Trilha sonora">
+    <span>♪</span>
+  </button>
+
+  <!-- INTRO -->
+  <section class="phase phase-intro active" id="phase-intro">
+    <div class="intro-vignette"></div>
+    <button class="btn-access" id="btn-access">
+      <span class="btn-access-text">Acessar Sistema</span>
+      <span class="btn-access-glow"></span>
+    </button>
+  </section>
+
+  <!-- SISTEMA -->
+  <section class="phase phase-system" id="phase-system">
+    <div class="system-stack">
+
+      <div class="hud-frame" id="hud-frame">
+        <header class="hud-header">
+          <div class="system-logo">
+            <span class="logo-bracket">[</span><span class="logo-text">SISTEMA</span><span class="logo-bracket">]</span>
+          </div>
+          <div class="system-time" id="system-time">00:00:00</div>
+        </header>
+
+        <div class="user-panel" id="user-panel">
+          <div class="user-line">
+            <span class="label">Usuário detectado:</span>
+            <span class="value highlight" id="user-name">???</span>
+          </div>
+          <div class="user-line">
+            <span class="label">Status:</span>
+            <span class="value" id="user-status">analisando...</span>
+          </div>
+          <div class="user-line">
+            <span class="label">Classificação do vínculo:</span>
+            <span class="rank-badge rank-e" id="rank-badge">
+              <span class="rank-letter" id="rank-letter">E</span>
+              <span class="rank-title" id="rank-title">Desconhecido</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="status-bars" id="status-bars">
+          <div class="stat-bar">
+            <div class="stat-label"><span>HP</span><span class="stat-value">100%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-hp" id="bar-hp"></div></div>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-label"><span>MANA</span><span class="stat-value">∞</span></div>
+            <div class="bar-track"><div class="bar-fill bar-mana" id="bar-mana"></div></div>
+          </div>
+          <div class="stat-bar">
+            <div class="stat-label"><span>NÍVEL DO AMOR</span><span class="stat-value" id="love-value">???</span></div>
+            <div class="bar-track"><div class="bar-fill bar-love" id="bar-love"></div></div>
+          </div>
+        </div>
+
+        <div class="scan-lines"></div>
+        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="dialog-container" id="dialog-container"></div>
+
+      <div class="choice-panel hidden" id="choice-panel">
+        <p class="choice-question">Você deseja continuar a simulação?</p>
+        <div class="choice-buttons">
+          <button class="btn-choice" data-choice="sim">Sim</button>
+          <button class="btn-choice" data-choice="claro">Claro</button>
+          <button class="btn-choice btn-invalid" data-choice="nao">Não</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVELAÇÃO -->
+  <section class="phase phase-reveal" id="phase-reveal">
+    <div class="heart-container" id="heart-container">
+      <div class="heart-glow"></div>
+      <svg class="heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#bf00ff"/>
+            <stop offset="50%" stop-color="#00f2ff"/>
+            <stop offset="100%" stop-color="#ff006e"/>
+          </linearGradient>
+        </defs>
+        <path d="M50,88 C50,88 10,58 10,35 C10,20 22,12 35,12 C42,12 48,16 50,22 C52,16 58,12 65,12 C78,12 90,20 90,35 C90,58 50,88 50,88Z" fill="url(#heartGrad)"/>
+      </svg>
+    </div>
+    <div class="final-messages">
+      <p class="final-line" id="final-line-1"></p>
+      <p class="final-line signature" id="final-signature"></p>
+    </div>
+  </section>
+
+  <!-- MODAL NOME -->
+  <div class="name-modal hidden" id="name-modal">
+    <div class="name-modal-inner">
+      <p class="name-modal-title">[ SISTEMA ]</p>
+      <p class="name-modal-text">Identificação necessária para prosseguir.</p>
+      <input type="text" class="name-input" id="name-input" placeholder="Seu nome..." maxlength="24" autocomplete="off">
+      <button class="btn-confirm-name" id="btn-confirm-name">Confirmar</button>
+    </div>
+  </div>
+
+  <audio id="ost-audio" src="assets/music/darkaria.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
